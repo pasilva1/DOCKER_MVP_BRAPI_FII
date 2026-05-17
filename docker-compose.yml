@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  brapi-api:
+    build: .
+    container_name: mvp_brapi_fii_api
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    environment:
+      - TZ=America/Recife
+      - FLASK_ENV=development
+    volumes:
+      - .:/app
+    restart: unless-stopped
